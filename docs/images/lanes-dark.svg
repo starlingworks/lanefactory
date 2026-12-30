@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 942" width="520" height="942" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>The lanes direct and feature, and one of your own</title>
+<desc>direct: change, then your tests. feature: design, change, your tests, two reviews that must both accept. What fails goes back to change. The end is a merged pass or a fail with the reason. until-cat-purrs.py: build, review, parse webcam and sound, repeat until the cat purrs, then a merged pass.</desc>
+<defs>
+<marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#9198a1"/></marker>
+<marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#f0883e"/></marker>
+</defs>
+<rect x="4" y="4" width="252" height="658" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="130" y="33" font-size="21" font-weight="700" fill="#f0f6fc" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">direct</text>
+<text x="130" y="55" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">for a small fix</text>
+<rect x="50" y="76" width="120" height="30" rx="15" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<text x="110" y="96" font-size="16.5" font-weight="400" fill="#f0f6fc" text-anchor="middle">your goal</text>
+<path d="M110 106V226" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="18" y="228" width="184" height="50" rx="8" fill="#0c2d57" stroke="#4493f8" stroke-width="1.5"/>
+<text x="110" y="249" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Change</text>
+<text x="110" y="269" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">agent session</text>
+<path d="M110 278V306" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="18" y="308" width="184" height="50" rx="8" fill="#0f3a1d" stroke="#3fb950" stroke-width="1.5"/>
+<text x="110" y="329" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Tests</text>
+<text x="110" y="349" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">run by the factory</text>
+<path d="M110 358V518" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="18" y="520" width="184" height="50" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
+<text x="110" y="541" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Pass: merged</text>
+<text x="110" y="561" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">if there is no conflict</text>
+<rect x="18" y="598" width="184" height="50" rx="8" fill="#3d2010" stroke="#f0883e" stroke-width="1.5"/>
+<text x="110" y="619" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Fail</text>
+<text x="110" y="639" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">with the reason</text>
+<path d="M202 333H230" stroke="#f0883e" stroke-width="1.8" fill="none"/>
+<path d="M230 333V253H205" stroke="#f0883e" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+<path d="M230 333V623H205" stroke="#f0883e" stroke-width="1.8" stroke-dasharray="4 4" fill="none" marker-end="url(#r)"/>
+<text x="245" y="294" font-size="15.5" font-weight="600" fill="#f0883e" text-anchor="middle" transform="rotate(90 245 294)" dy="5">repair</text>
+<text x="245" y="498" font-size="15.5" font-weight="600" fill="#f0883e" text-anchor="middle" transform="rotate(90 245 498)" dy="5">after 4 changes</text>
+<rect x="264" y="4" width="252" height="658" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="390" y="33" font-size="21" font-weight="700" fill="#f0f6fc" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">feature</text>
+<text x="390" y="55" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">the default</text>
+<rect x="310" y="76" width="120" height="30" rx="15" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<text x="370" y="96" font-size="16.5" font-weight="400" fill="#f0f6fc" text-anchor="middle">your goal</text>
+<path d="M370 106V146" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="278" y="148" width="184" height="50" rx="8" fill="#0c2d57" stroke="#4493f8" stroke-width="1.5"/>
+<text x="370" y="169" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Design</text>
+<text x="370" y="189" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">agent session</text>
+<path d="M370 198V226" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="278" y="228" width="184" height="50" rx="8" fill="#0c2d57" stroke="#4493f8" stroke-width="1.5"/>
+<text x="370" y="249" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Change</text>
+<text x="370" y="269" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">agent session</text>
+<path d="M370 278V306" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="278" y="308" width="184" height="50" rx="8" fill="#0f3a1d" stroke="#3fb950" stroke-width="1.5"/>
+<text x="370" y="329" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Tests</text>
+<text x="370" y="349" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">run by the factory</text>
+<path d="M370 358V372M322 372H418" stroke="#9198a1" stroke-width="1.8" fill="none"/>
+<path d="M322 372V386" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="278" y="388" width="88" height="50" rx="8" fill="#2f1a4d" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="322" y="409" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Review 1</text>
+<text x="322" y="429" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">session</text>
+<path d="M322 438V464" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M418 372V386" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="374" y="388" width="88" height="50" rx="8" fill="#2f1a4d" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="418" y="409" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Review 2</text>
+<text x="418" y="429" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">session</text>
+<path d="M418 438V464" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="278" y="466" width="184" height="30" rx="15" fill="#2f1a4d" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="370" y="486" font-size="16.5" font-weight="600" fill="#f0f6fc" text-anchor="middle">both must accept</text>
+<path d="M370 496V518" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="278" y="520" width="184" height="50" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
+<text x="370" y="541" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Pass: merged</text>
+<text x="370" y="561" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">if there is no conflict</text>
+<rect x="278" y="598" width="184" height="50" rx="8" fill="#3d2010" stroke="#f0883e" stroke-width="1.5"/>
+<text x="370" y="619" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Fail</text>
+<text x="370" y="639" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">with the reason</text>
+<path d="M462 333H490" stroke="#f0883e" stroke-width="1.8" fill="none"/>
+<path d="M462 481H490" stroke="#f0883e" stroke-width="1.8" fill="none"/>
+<path d="M490 481V253H465" stroke="#f0883e" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+<path d="M490 481V623H465" stroke="#f0883e" stroke-width="1.8" stroke-dasharray="4 4" fill="none" marker-end="url(#r)"/>
+<text x="505" y="294" font-size="15.5" font-weight="600" fill="#f0883e" text-anchor="middle" transform="rotate(90 505 294)" dy="5">repair</text>
+<text x="505" y="552" font-size="15.5" font-weight="600" fill="#f0883e" text-anchor="middle" transform="rotate(90 505 552)" dy="5">limit reached</text>
+<rect x="4" y="670" width="512" height="268" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<text x="260" y="699" font-size="21" font-weight="700" fill="#f0f6fc" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">until-cat-purrs.py</text>
+<text x="260" y="721" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">your own process, as a Python script</text>
+<rect x="27" y="756" width="88" height="30" rx="15" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<text x="71" y="776" font-size="16.5" font-weight="400" fill="#f0f6fc" text-anchor="middle">your goal</text>
+<path d="M71 786V818" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="14" y="820" width="114" height="50" rx="8" fill="#0c2d57" stroke="#4493f8" stroke-width="1.5"/>
+<text x="71" y="841" font-size="16.5" font-weight="600" fill="#f0f6fc" text-anchor="middle">Build feature</text>
+<text x="71" y="861" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">agent session</text>
+<path d="M128 845H148" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="150" y="820" width="84" height="50" rx="8" fill="#2f1a4d" stroke="#ab7df8" stroke-width="1.5"/>
+<text x="192" y="841" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Review</text>
+<text x="192" y="861" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">session</text>
+<path d="M234 845H244M244 811V879" stroke="#9198a1" stroke-width="1.8" fill="none"/>
+<path d="M244 811H255" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M244 879H255" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="257" y="786" width="117" height="50" rx="8" fill="#0f3a1d" stroke="#3fb950" stroke-width="1.5"/>
+<text x="315" y="807" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">Webcam</text>
+<text x="315" y="827" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">parse feed</text>
+<rect x="257" y="854" width="117" height="50" rx="8" fill="#0f3a1d" stroke="#3fb950" stroke-width="1.5"/>
+<text x="315" y="875" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="middle">Sound</text>
+<text x="315" y="895" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">parse input</text>
+<path d="M374 811H383M374 879H383M383 811V879" stroke="#9198a1" stroke-width="1.8" fill="none"/>
+<path d="M383 845H394" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="396" y="820" width="110" height="50" rx="8" fill="#0f3a1d" stroke="#3fb950" stroke-width="1.5"/>
+<text x="451" y="841" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Cat purrs?</text>
+<text x="451" y="861" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">your check</text>
+<path d="M451 820V793" stroke="#9198a1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="460" y="812" font-size="15.5" font-weight="600" fill="#9198a1" text-anchor="start">purr</text>
+<rect x="396" y="741" width="110" height="50" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/>
+<text x="451" y="762" font-size="18" font-weight="600" fill="#f0f6fc" text-anchor="middle">Pass</text>
+<text x="451" y="782" font-size="16" font-weight="400" fill="#9198a1" text-anchor="middle">merged</text>
+<path d="M451 870V922H71V873" stroke="#f0883e" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+<text x="190" y="916" font-size="15.5" font-weight="600" fill="#f0883e" text-anchor="middle">hiss: try again</text>
+</svg>

@@ -1,5 +1,5 @@
-//! Lane scripts on the fake engine, with a real `python3`: the example lanes of
-//! `docs/lane-scripts.md` stopped at every point of every call and resumed, edited scripts
+//! Lane scripts on the fake engine, with a real `python3`: the lanes of
+//! `tests/fixtures/lanes` stopped at every point of every call and resumed, edited scripts
 //! over finished calls, and scripts that break in every way the host has to survive.
 
 mod common;

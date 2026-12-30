@@ -1,0 +1,9 @@
+#!/bin/sh
+# For the lane migrate.py: copy it to scripts/ of your repository, keep it executable, commit it.
+# Prints the places that still need the change, one on each line, here the files below src/ that use
+# old_send. Prints nothing when all are done.
+
+git grep -l -w -e old_send -- src
+
+# git grep exits 1 when it finds nothing: that is no failure here.
+[ $? -le 1 ]

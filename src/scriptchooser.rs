@@ -1,4 +1,4 @@
-//! The chooser of a build (`docs/lane-scripts.md` section 17): a Python lane says what
+//! The chooser of a build (`docs/lane-scripts.md` section 4): a Python lane says what
 //! comes next, the driver does it. The script lives in a [`Session`] across the turns of one
 //! driver. It is told the results of the calls that are finished, made from the history by
 //! [`project`]; a request that has none yet is the answer of [`Chooser::next`], and stays the

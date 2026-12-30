@@ -1,4 +1,4 @@
-//! The way back to the logged head (`docs/lane-scripts.md` section 17),
+//! The way back to the logged head (`docs/lane-scripts.md` section 4),
 //! when what comes next is not the unfinished session call again: extra commits and
 //! uncommitted work are first kept under refs of the build, then the branch and the worktree
 //! go back.

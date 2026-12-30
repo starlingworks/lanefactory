@@ -562,7 +562,8 @@ version 1, 2 or 3 (this one writes version 4) is refused by `show-build` too.
 
 A lane is a Python file that says what comes next; lanefactory runs each step, records it
 and checks it. Commit it as `.lanefactory/lanes/NAME.py`: nothing else is needed. The name
-has letters, digits, `_` and `-`. Start from the lane a build without `--lane` runs:
+has letters, digits, `_` and `-`. Five lanes ready to use or to copy are in
+[`examples/lanes/`](../examples/lanes/README.md). Or start from the lane a build without `--lane` runs:
 
     mkdir -p .lanefactory/lanes
     lanefactory check-lane feature --print > .lanefactory/lanes/mine.py

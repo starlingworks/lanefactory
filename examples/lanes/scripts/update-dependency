@@ -1,0 +1,10 @@
+#!/bin/sh
+# For the lane upgrade.py: copy it to scripts/ of your repository, keep it executable, commit it.
+# Gets the name of one package and updates it. Exit 0 also when there was nothing to update; on
+# another exit code the lane ends the build with what was written to stderr.
+set -eu
+
+cargo update --package "$1"
+
+# npm:       npm update "$1"
+# pip-tools: pip-compile --quiet --upgrade-package "$1" requirements.in

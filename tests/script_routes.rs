@@ -1,8 +1,7 @@
 //! The routes of the lane scripts: for generated sequences of step results, which steps a
 //! build opens, in order, and how it ends. `tests/fixtures/script-routes.txt` holds them, one
-//! line per build. The first recording was compared with the lanes these scripts replaced
-//! (`docs/lane-scripts.md` section 17); bless it again only for an intended change of a lane or
-//! of the engine, and read what changed.
+//! line per build (`docs/lane-scripts.md` section 11); bless it again only for an intended change
+//! of a lane or of the engine, and read what changed.
 //!
 //! A line is what the log says: `<block>#<attempt>` with `<` and the step it repairs, how the
 //! step closed (nothing for `ok`); `resume` and `answer` with the block reopened; `hit` with a limit, its
