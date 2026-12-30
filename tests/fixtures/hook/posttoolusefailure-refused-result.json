@@ -1,0 +1,30 @@
+{
+  "session_id": "33333333-0000-4000-8000-000000000003",
+  "transcript_path": "/HOME/.claude/projects/-state-worktrees-toy-add-mul-20261220/33333333-0000-4000-8000-000000000003.jsonl",
+  "cwd": "/state/worktrees/toy-add-mul-20261220",
+  "prompt_id": "00000000-0000-4000-8000-000000000034",
+  "permission_mode": "dontAsk",
+  "agent_type": "lane-step",
+  "effort": {
+    "level": "low"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PostToolUseFailure",
+  "tool_name": "mcp__lane__result",
+  "tool_input": {
+    "status": "ok",
+    "summary": "measurement",
+    "commit": "0000000000000000000000000000000000000000"
+  },
+  "tool_use_id": "toolu_01Example000000000000011",
+  "error": "refused: an outcome is set; the build has ended",
+  "is_interrupt": false,
+  "duration_ms": 15,
+  "mcp_server": {
+    "name": "lane",
+    "source": "dynamic"
+  }
+}

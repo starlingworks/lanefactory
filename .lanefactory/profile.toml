@@ -1,0 +1,38 @@
+schema = 1
+# lane: feature (the default). merge: automatic (the default).
+# The toolchain may live outside the repository; env.sh finds it (see its comment).
+env_file = ".lanefactory/env.sh"
+
+# The unit tests, which the worker runs while it works. With this key the review comes first and
+# the full [[tests]] below run on the commit it accepted, not after every repair.
+quick_check = ["cargo", "test", "--locked", "--lib"]
+
+# Fast checks first, so a failure gets the cargo digest (compile errors, failing tests).
+[[tests]]
+run = ["cargo", "clippy", "--all-targets", "--locked", "--", "-D", "warnings"]
+kind = "cargo"
+timeout_s = 900
+
+[[tests]]
+run = ["cargo", "test", "--locked"]
+kind = "cargo"
+timeout_s = 1800
+
+# The rest of the repository's own pre-commit check (toolchain pin, fmt, the cost-field scan,
+# the static musl release builds). With the two entries above it is all of `ci/check.sh`,
+# each step once: keep their commands the same as the two that `--rest` leaves out.
+[[tests]]
+run = ["ci/check.sh", "--rest"]
+timeout_s = 2400
+
+# Two independent reviews of every change; a pass needs an ok from both.
+[[reviewers]]
+name = "claude"
+model = "opus"
+effort = "xhigh"
+
+[[reviewers]]
+name = "codex"
+runtime = "codex"
+model = "gpt-6.3-astra"
+effort = "medium"

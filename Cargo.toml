@@ -1,0 +1,25 @@
+[package]
+name = "lanefactory"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.100"
+description = "lanefactory: a feature builder that runs coding-agent sessions through typed lanes (0.x, unstable)"
+publish = false
+license-file = "LICENSE.md"
+
+[[bin]]
+name = "lanefactory"
+path = "src/main.rs"
+
+[lib]
+name = "lanefactory"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2.191"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = { version = "1.2", default-features = false, features = ["parse", "serde", "std"] }
+
+[profile.release]
+strip = true

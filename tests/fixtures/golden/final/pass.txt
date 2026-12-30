@@ -1,0 +1,21 @@
+lanefactory: 0.0.0-test
+lane lane.py (script API 1), sessions 3 of 12
+call: setup setup a1 ok; 1.0 s
+call: design design a1 ok; 2.0 s; lane.py:2
+call: implement change a1 ok; 2.0 s; lane.py:3
+call: verify check a1 ok; 2.0 s; lane.py:4
+call: review review a1 ok; 2.0 s; lane.py:5
+call: record record a1 ok; 1.0 s; lane.py:6
+cache: design a1 session none: no usage recorded; gap none
+cache: implement a1 session none: no usage recorded; gap 2.0 s
+cache: review a1 session none: no usage recorded; gap 5.0 s
+cache: build: 3 sessions, input 0 read 0 write 0 output 0; input-side 0 tokens, none read from cache
+ended: pass (lane.py:6)
+state: stopped outcome: pass verify: full merge: none review: ok holds: none
+branch: lanefactory/add-retry-20261219 @ 222222222222
+design: /lanefactory-state/builds/add-retry-20261219/steps/02-design-a1/design.md
+handoff: /lanefactory-state/builds/add-retry-20261219/handoff.md
+findings: 0 blocking, 1 minor
+next: git merge lanefactory/add-retry-20261219
+
+{"branch":"lanefactory/add-retry-20261219","build":"add-retry-20261219","cache":{"input_side":0,"output":0,"read_share":null,"sessions":[{"attempt":1,"block":"design","effort":null,"ended":"2026-12-19T09:00:06.000Z","first_request":null,"gap_s":null,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:05.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":1,"block":"implement","effort":null,"ended":"2026-12-19T09:00:09.000Z","first_request":null,"gap_s":2.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:08.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":1,"block":"review","effort":null,"ended":"2026-12-19T09:00:15.000Z","first_request":null,"gap_s":5.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:14.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}}],"totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},"commit":"2222222222222222222222222222222222222222","corrections":[],"ended":{"call":null,"line":"lane.py:6","op":null,"outcome":"pass","reason":null},"findings":{"blocking":0,"minor":1},"holds":[],"lane":"feature","limit_kind":null,"max_sessions":12,"merge":"none","merge_commit":null,"next":["git merge lanefactory/add-retry-20261219"],"outcome":"pass","paths":{"contract":null,"design":"/lanefactory-state/builds/add-retry-20261219/steps/02-design-a1/design.md","handoff":"/lanefactory-state/builds/add-retry-20261219/handoff.md"},"question":null,"resumed_with":[],"review":"ok","schema":1,"script":{"file":"lane.py","sha256":"51dc76f1c34bc8ce958fac02f8e8e773e7b21e63200a71ac30c82c09e17a6c89","version":1},"selecting":null,"sessions":3,"state":"stopped","step":"record","steps":[{"attempt":1,"block":"setup","call":"setup","line":null,"op":"setup","reason":null,"seconds":1.0,"verdict":"ok"},{"attempt":1,"block":"design","call":"design","line":"lane.py:2","op":"design","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"implement","call":"implement","line":"lane.py:3","op":"change","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"verify","call":"verify","line":"lane.py:4","op":"check","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"review","call":"review","line":"lane.py:5","op":"review","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"record","call":"record","line":"lane.py:6","op":"record","reason":null,"seconds":1.0,"verdict":"ok"}],"stopped":null,"target":"main","tool":"0.0.0-test","usage_limit":null,"verify":"full"}

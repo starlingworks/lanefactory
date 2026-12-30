@@ -1,0 +1,31 @@
+{
+  "lane-step": {
+    "description": "A step agent of a lanefactory build.",
+    "hooks": {
+      "PostToolUse": [
+        {
+          "hooks": [
+            {
+              "command": "LANEFACTORY_HOME='/state' '/opt/lanefactory/bin/lanefactory' hook-result",
+              "timeout": 5,
+              "type": "command"
+            }
+          ],
+          "matcher": "mcp__lane__result"
+        }
+      ]
+    },
+    "omitClaudeMd": true,
+    "prompt": "You are a step agent of a lanefactory build.\n",
+    "tools": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "mcp__lane__brief",
+      "mcp__lane__result"
+    ]
+  }
+}

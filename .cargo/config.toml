@@ -1,0 +1,3 @@
+# Every test binary runs in its own PID namespace; ci/isolate.sh says why.
+[target.'cfg(target_os = "linux")']
+runner = "ci/isolate.sh"

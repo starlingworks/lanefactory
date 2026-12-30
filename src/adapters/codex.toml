@@ -1,0 +1,21 @@
+# The Codex CLI adapter's data: the executable name, the accepted effort words and the
+# default model and effort per class. `ultra` is left out: not every model has it.
+adapter = "codex"
+executable = "codex"
+efforts = ["low", "medium", "high", "xhigh", "max"]
+
+[classes.worker]
+model = "gpt-6.3-astra"
+effort = "medium"
+
+[classes.author]
+model = "gpt-6.3-astra"
+effort = "high"
+
+[classes.scout]
+model = "gpt-6-luna"
+effort = "low"
+
+[classes.reviewer]
+model = "gpt-6.3-astra"
+effort = "medium"

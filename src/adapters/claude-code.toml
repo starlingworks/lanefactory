@@ -1,0 +1,24 @@
+# The Claude Code adapter's data: the executable name, the accepted effort words and the
+# default model and effort per class. Model names live only in the adapter files.
+adapter = "claude-code"
+executable = "claude"
+efforts = ["low", "medium", "high", "xhigh", "max"]
+
+[classes.worker]
+model = "opus"
+effort = "medium"
+
+[classes.author]
+model = "fable"
+effort = "medium"
+
+[classes.scout]
+model = "haiku"
+effort = "low"
+
+# The author's effort: the runtime sends the effort in the environment block it caches
+# with the prompt, so a reviewer on another effort cannot
+# read that block from the author's cache.
+[classes.reviewer]
+model = "fable"
+effort = "medium"

@@ -1,0 +1,4 @@
+schema = 1
+lane = "direct"
+[[tests]]
+run = ["sh", "-c", "test -f retry.txt"]

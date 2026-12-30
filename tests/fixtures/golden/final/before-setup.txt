@@ -1,0 +1,7 @@
+lanefactory: 0.0.0-test
+lane lane.py (script API 1), sessions 0 of 12
+cache: build: 0 sessions, input 0 read 0 write 0 output 0; input-side 0 tokens, none read from cache
+state: stopped outcome: none verify: none merge: none review: unreviewed holds: none
+next: lanefactory resume-build add-retry-20261219
+
+{"branch":"lanefactory/add-retry-20261219","build":"add-retry-20261219","cache":{"input_side":0,"output":0,"read_share":null,"sessions":[],"totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},"commit":null,"corrections":[],"ended":null,"findings":null,"holds":[],"lane":"skeleton","limit_kind":null,"max_sessions":12,"merge":"none","merge_commit":null,"next":["lanefactory resume-build add-retry-20261219"],"outcome":null,"paths":{"contract":null,"design":null,"handoff":null},"question":null,"resumed_with":[],"review":"unreviewed","schema":1,"script":{"file":"lane.py","sha256":"51dc76f1c34bc8ce958fac02f8e8e773e7b21e63200a71ac30c82c09e17a6c89","version":1},"selecting":null,"sessions":0,"state":"stopped","step":null,"steps":[],"stopped":null,"target":"main","tool":"0.0.0-test","usage_limit":null,"verify":"none"}

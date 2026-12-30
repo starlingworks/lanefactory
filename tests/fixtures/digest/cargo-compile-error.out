@@ -1,0 +1,26 @@
+   Compiling calc v0.1.0 (/work/calc)
+error[E0425]: cannot find value `y` in this scope
+  --> src/lib.rs:3:9
+   |
+3  |     x + y
+   |         ^ help: a local variable with a similar name exists: `x`
+
+warning: unused variable: `z`
+ --> src/lib.rs:7:9
+  |
+7 |     let z = 1;
+  |         ^ help: if this is intentional, prefix it with an underscore: `_z`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+error[E0308]: mismatched types
+  --> src/main.rs:10:18
+   |
+10 |     let n: u32 = "five";
+   |            ---   ^^^^^^ expected `u32`, found `&str`
+   |            |
+   |            expected due to this
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `calc` (lib test) due to 2 previous errors; 1 warning emitted

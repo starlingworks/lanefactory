@@ -1,0 +1,16 @@
+lanefactory: 0.0.0-test
+lane lane.py (script API 1), sessions 1 of 12
+call: setup setup a1 ok; 1.0 s
+call: implement change a1 ok; 2.0 s; lane.py:3
+call: verify check a1 ok; 2.0 s; lane.py:4
+call: record record a1 ok; 1.0 s; lane.py:6
+cache: implement a1 session none: no usage recorded; gap none
+cache: build: 1 sessions, input 0 read 0 write 0 output 0; input-side 0 tokens, none read from cache
+ended: pass (lane.py:6)
+state: stopped outcome: pass verify: full merge: merged-rebased review: none holds: none
+branch: lanefactory/add-retry-20261219 @ 222222222222
+merged: main @ 777777777777
+merge-tests: none
+handoff: /lanefactory-state/builds/add-retry-20261219/handoff.md
+
+{"branch":"lanefactory/add-retry-20261219","build":"add-retry-20261219","cache":{"input_side":0,"output":0,"read_share":null,"sessions":[{"attempt":1,"block":"implement","effort":null,"ended":"2026-12-19T09:00:06.000Z","first_request":null,"gap_s":null,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:05.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}}],"totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},"commit":"2222222222222222222222222222222222222222","corrections":[],"ended":{"call":null,"line":"lane.py:6","op":null,"outcome":"pass","reason":null},"findings":null,"holds":[],"lane":"skeleton","limit_kind":null,"max_sessions":12,"merge":"merged-rebased","merge_commit":"7777777777777777777777777777777777777777","merge_tests":null,"next":[],"outcome":"pass","paths":{"contract":null,"design":null,"handoff":"/lanefactory-state/builds/add-retry-20261219/handoff.md"},"question":null,"resumed_with":[],"review":"none","schema":1,"script":{"file":"lane.py","sha256":"51dc76f1c34bc8ce958fac02f8e8e773e7b21e63200a71ac30c82c09e17a6c89","version":1},"selecting":null,"sessions":1,"state":"stopped","step":"record","steps":[{"attempt":1,"block":"setup","call":"setup","line":null,"op":"setup","reason":null,"seconds":1.0,"verdict":"ok"},{"attempt":1,"block":"implement","call":"implement","line":"lane.py:3","op":"change","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"verify","call":"verify","line":"lane.py:4","op":"check","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"record","call":"record","line":"lane.py:6","op":"record","reason":null,"seconds":1.0,"verdict":"ok"}],"stopped":null,"target":"main","tool":"0.0.0-test","usage_limit":null,"verify":"full"}

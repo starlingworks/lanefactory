@@ -1,0 +1,80 @@
+{
+  "tools": [
+    {
+      "description": "Returns the instructions for this step. Call it first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "brief"
+    },
+    {
+      "description": "Reports the outcome of this step. Call it once, when the step is done.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "pattern": "^[0-9a-f]{40,64}$",
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          },
+          "findings": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "severity": {
+                  "enum": [
+                    "blocking",
+                    "minor"
+                  ],
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 1000,
+                  "type": "string"
+                },
+                "where": {
+                  "maxLength": 300,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "severity",
+                "text"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "type": "array"
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "fail",
+              "blocked"
+            ],
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "name": "result"
+    }
+  ]
+}

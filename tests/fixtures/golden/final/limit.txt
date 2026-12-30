@@ -1,0 +1,32 @@
+lanefactory: 0.0.0-test
+lane lane.py (script API 1), sessions 7 of 7
+call: setup setup a1 ok; 1.0 s
+call: design design a1 ok; 2.0 s; lane.py:2
+call: implement change a1 ok; 2.0 s; lane.py:3
+call: verify check a1 ok; 2.0 s; lane.py:4
+call: review review a1 rejected; 2.0 s; lane.py:5
+call: implement#2 change a1 ok; 2.0 s; lane.py:3
+call: verify#2 check a1 ok; 2.0 s; lane.py:4
+call: review#2 review a1 rejected; 2.0 s; lane.py:5
+call: implement#3 change a1 ok; 2.0 s; lane.py:3
+call: verify#3 check a1 ok; 2.0 s; lane.py:4
+call: review#3 review a1 rejected; 2.0 s; lane.py:5
+call: record record a1 ok; 1.0 s
+cache: design a1 session none: no usage recorded; gap none
+cache: implement a1 session none: no usage recorded; gap 2.0 s
+cache: review a1 session none: no usage recorded; gap 5.0 s
+cache: implement a2 session none: no usage recorded; gap 2.0 s
+cache: review a2 session none: no usage recorded; gap 5.0 s
+cache: implement a3 session none: no usage recorded; gap 2.0 s
+cache: review a3 session none: no usage recorded; gap 5.0 s
+cache: build: 7 sessions, input 0 read 0 write 0 output 0; input-side 0 tokens, none read from cache
+ended: limit
+state: stopped outcome: limit verify: full merge: none review: rejected holds: none limit: sessions
+branch: lanefactory/add-retry-20261219 @ 444444444444
+design: /lanefactory-state/builds/add-retry-20261219/steps/02-design-a1/design.md
+handoff: /lanefactory-state/builds/add-retry-20261219/handoff.md
+findings: 1 blocking, 2 minor
+next: lanefactory resume-build add-retry-20261219 --max-sessions N
+next: lanefactory cancel-build add-retry-20261219
+
+{"branch":"lanefactory/add-retry-20261219","build":"add-retry-20261219","cache":{"input_side":0,"output":0,"read_share":null,"sessions":[{"attempt":1,"block":"design","effort":null,"ended":"2026-12-19T09:00:06.000Z","first_request":null,"gap_s":null,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:05.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":1,"block":"implement","effort":null,"ended":"2026-12-19T09:00:09.000Z","first_request":null,"gap_s":2.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:08.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":1,"block":"review","effort":null,"ended":"2026-12-19T09:00:15.000Z","first_request":null,"gap_s":5.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:14.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":2,"block":"implement","effort":null,"ended":"2026-12-19T09:00:18.000Z","first_request":null,"gap_s":2.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:17.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":2,"block":"review","effort":null,"ended":"2026-12-19T09:00:24.000Z","first_request":null,"gap_s":5.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:23.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":3,"block":"implement","effort":null,"ended":"2026-12-19T09:00:27.000Z","first_request":null,"gap_s":2.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:26.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},{"attempt":3,"block":"review","effort":null,"ended":"2026-12-19T09:00:33.000Z","first_request":null,"gap_s":5.0,"model":null,"output_final":null,"requests":0,"session_id":null,"started":"2026-12-19T09:00:32.000Z","totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}}],"totals":{"cache_read":0,"cache_write":0,"input":0,"output":0}},"commit":"4444444444444444444444444444444444444444","corrections":[],"ended":{"call":null,"line":null,"op":null,"outcome":"limit","reason":null},"findings":{"blocking":1,"minor":2},"holds":[],"lane":"feature","limit_kind":"sessions","max_sessions":7,"merge":"none","merge_commit":null,"next":["lanefactory resume-build add-retry-20261219 --max-sessions N","lanefactory cancel-build add-retry-20261219"],"outcome":"limit","paths":{"contract":null,"design":"/lanefactory-state/builds/add-retry-20261219/steps/02-design-a1/design.md","handoff":"/lanefactory-state/builds/add-retry-20261219/handoff.md"},"question":null,"resumed_with":[],"review":"rejected","schema":1,"script":{"file":"lane.py","sha256":"51dc76f1c34bc8ce958fac02f8e8e773e7b21e63200a71ac30c82c09e17a6c89","version":1},"selecting":null,"sessions":7,"state":"stopped","step":"record","steps":[{"attempt":1,"block":"setup","call":"setup","line":null,"op":"setup","reason":null,"seconds":1.0,"verdict":"ok"},{"attempt":1,"block":"design","call":"design","line":"lane.py:2","op":"design","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"implement","call":"implement","line":"lane.py:3","op":"change","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"verify","call":"verify","line":"lane.py:4","op":"check","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":1,"block":"review","call":"review","line":"lane.py:5","op":"review","reason":null,"seconds":2.0,"verdict":"rejected"},{"attempt":2,"block":"implement","call":"implement#2","line":"lane.py:3","op":"change","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":2,"block":"verify","call":"verify#2","line":"lane.py:4","op":"check","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":2,"block":"review","call":"review#2","line":"lane.py:5","op":"review","reason":null,"seconds":2.0,"verdict":"rejected"},{"attempt":3,"block":"implement","call":"implement#3","line":"lane.py:3","op":"change","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":3,"block":"verify","call":"verify#3","line":"lane.py:4","op":"check","reason":null,"seconds":2.0,"verdict":"ok"},{"attempt":3,"block":"review","call":"review#3","line":"lane.py:5","op":"review","reason":null,"seconds":2.0,"verdict":"rejected"},{"attempt":1,"block":"record","call":"record","line":null,"op":"record","reason":null,"seconds":1.0,"verdict":"ok"}],"stopped":null,"target":"main","tool":"0.0.0-test","usage_limit":null,"verify":"full"}
