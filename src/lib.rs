@@ -55,6 +55,7 @@ pub mod event;
 pub mod fakeengine;
 pub mod fold;
 pub mod gate;
+pub mod gitlock;
 pub mod history;
 pub mod hook;
 pub mod launch;

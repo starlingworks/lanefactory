@@ -328,6 +328,11 @@ impl<'a> ScriptChooser<'a> {
         Ok(ScriptStarted { api: API, sha256: s.sha256.clone(), python: python.version })
     }
 
+    /// The process of the script's interpreter, while there is one.
+    pub fn pid(&self) -> Option<u32> {
+        self.state.borrow().session.as_ref().map(Session::pid)
+    }
+
     /// The parts of the stop behind the last [`Next::Stop`].
     pub fn stopped(&self) -> Option<Stop> {
         self.state.borrow().stopped.clone()

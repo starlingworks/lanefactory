@@ -38,6 +38,7 @@ use crate::event::{
 };
 use crate::fold::{Closed, Fold};
 use crate::gate::{self, Gated, KILL_GRACE};
+use crate::gitlock::{self, Locks};
 use crate::history::{History, call_id, continues_at, kept_events};
 use crate::launch::{self, BuildEnv};
 use crate::layout::{
@@ -85,6 +86,8 @@ pub struct Times {
     pub request_timeout: Duration,
     /// The most calls of a build.
     pub calls_max: usize,
+    /// How long a look at the git lock files waits while a process may hold one.
+    pub lock_wait: Duration,
 }
 
 /// The waits before the spawn retries of a real build: 1 s, 4 s, 16 s (D38).
@@ -102,6 +105,7 @@ pub const TIMES: Times = Times {
     merge_git_limit: merge::GIT_LIMIT,
     request_timeout: scripthost::REQUEST_TIMEOUT,
     calls_max: scripthost::CALLS_MAX,
+    lock_wait: gitlock::LOCK_WAIT,
 };
 
 /// Where a test may end the driver as if it was killed: nothing more is written, and the
@@ -1108,6 +1112,16 @@ impl Driver<'_> {
         if let Err(e) = self.append(|f| Ok(reducer::driver_started(f, &me, command, crate::BUILD)?)) {
             return self.fail(&e.to_string());
         }
+        // A resume has stopped what was left of the build before it got here.
+        if let Some(why) = self.look_at_locks() {
+            // A stop ended the wait.
+            let ended = if self.stop.load(Ordering::SeqCst) {
+                self.release(ReleaseReason::Interrupted, 130)
+            } else {
+                self.log_stop(StopCause::Environment, (None, None), &why).map(|text| self.end_failed(&text))
+            };
+            return ended.unwrap_or_else(|m| self.fail(&m));
+        }
         match self.finish_correction() {
             Ok(None) => {}
             Ok(Some(Flow::Continue)) => {}
@@ -1262,8 +1276,15 @@ impl Driver<'_> {
         Ok(code)
     }
 
-    /// The error path: best-effort `driver.released` `error`, then the error (exit 1).
+    /// An error of the driver, which names the git lock files that are there ([`Driver::end_failed`]).
     fn fail(&mut self, msg: &str) -> i32 {
+        // Only the first line is shown.
+        let msg = self.name_locks(msg.lines().next().unwrap_or(""));
+        self.end_failed(&msg)
+    }
+
+    /// The error path: best-effort `driver.released` `error`, then the error (exit 1).
+    fn end_failed(&mut self, msg: &str) -> i32 {
         let pid = self.deps.me.pid;
         let _ = self.append(|f| Ok(reducer::driver_released(f, pid, ReleaseReason::Error)?));
         write_error(self.out, msg, 1, self.json);
@@ -1273,6 +1294,29 @@ impl Driver<'_> {
     fn interrupt(&self, step: &StepRef, reason: InterruptReason) -> Result<(), String> {
         let t = self.p.profile.step_timeout_m;
         self.append(|f| Ok(reducer::interrupt(f, step, reason, None, None, t)?)).map(|_| ()).map_err(|e| e.to_string())
+    }
+
+    /// The lock files of the build worktree; none before the setup, or when git cannot say.
+    fn locks(&self) -> Option<Locks> {
+        Locks::of(&self.env.as_ref()?.worktree, &format!("lanefactory/{}", self.c.id)).ok()
+    }
+
+    /// Removes the git lock files a dead process of the build left ([`Locks::look`]); what to say
+    /// of those that stay, if any. Called when nothing of a step runs any more.
+    fn look_at_locks(&self) -> Option<String> {
+        let kept = self.look(&self.locks()?);
+        let notes: Vec<String> = kept.iter().map(|k| k.note(&gitlock::resume(&self.c.id))).collect();
+        (!notes.is_empty()).then(|| notes.join("; "))
+    }
+
+    fn look(&self, locks: &Locks) -> Vec<gitlock::Kept> {
+        let engine: Vec<u32> = [std::process::id()].into_iter().chain(self.script.pid()).collect();
+        locks.look(&engine, &self.c.paths.goal(), self.deps.times.lock_wait, self.stop)
+    }
+
+    /// `why` with what to do about each git lock file that is there.
+    fn name_locks(&self, why: &str) -> String {
+        self.locks().map_or_else(|| why.to_string(), |l| gitlock::with_notes(why, &l.there(), &gitlock::resume(&self.c.id)))
     }
 
     /// Asks the chooser what comes next and does what the engine's rules make of the answer
@@ -1310,6 +1354,17 @@ impl Driver<'_> {
         {
             return self.script_stopped(StopCause::ChangedFile, (Some(c.call), c.line), &c.message);
         }
+        let works = match &ruled {
+            Ruled::Call(call) => call.op != Work::Setup,
+            Ruled::FinalCheck => true,
+            // Before the way back to the head, as in `go_back`.
+            Ruled::End(ending) => ending.asked.is_some(),
+            Ruled::Halt(_) | Ruled::Refuse(_) => false,
+        };
+        if works && let Some(why) = self.look_at_locks() {
+            // A stop ended the wait: the next turn ends the driver.
+            return if self.stop.load(Ordering::SeqCst) { Ok(Flow::Continue) } else { self.broken(&why) };
+        }
         if let Some(end) = self.go_back(&ruled, &history, snap)? {
             return Ok(end);
         }
@@ -1329,6 +1384,13 @@ impl Driver<'_> {
             }
             // As after `spawn-failed`: no outcome, and a plain resume continues.
             Ruled::Halt(why) => {
+                // What the sessions may have failed on.
+                let kept = self.locks().map_or(vec![], |l| {
+                    let mut kept = self.look(&l);
+                    kept.extend(l.shared());
+                    kept
+                });
+                let why = gitlock::with_notes(&why, &kept, &gitlock::resume(&self.c.id));
                 eprintln!("lanefactory: {why}");
                 self.release(ReleaseReason::Error, 1).map(Flow::Exit)
             }
@@ -1412,11 +1474,13 @@ impl Driver<'_> {
     /// `driver.released` `error` and one line that says where, and how to go on (exit 1).
     fn script_stopped(&mut self, reason: StopCause, at: At, why: &str) -> Result<Flow, String> {
         let text = self.log_stop(reason, at, why)?;
-        Ok(Flow::Exit(self.fail(&text)))
+        Ok(Flow::Exit(self.end_failed(&text)))
     }
 
-    /// Appends `script.stopped`; the text says where the script stopped and how to go on.
+    /// Appends `script.stopped`; the text says where the script stopped and how to go on. A stop
+    /// for the environment names the git lock files that are there.
     fn log_stop(&self, reason: StopCause, (call, line): At, why: &str) -> Result<String, String> {
+        let why = if reason == StopCause::Environment { self.name_locks(why) } else { why.to_string() };
         let message = why.split_whitespace().collect::<Vec<_>>().join(" ");
         let at = match (&call, &line) {
             (Some(c), Some(l)) => format!(" (call {c} at {l})"),
@@ -1861,6 +1925,14 @@ impl Driver<'_> {
                     Ok(Gated::Done(Ok(ran))) => ran,
                 };
                 if let Err(why) = left {
+                    return self.could_not_run(sref, StopCause::Environment, &why);
+                }
+                // Before the git writes that follow.
+                if let Some(why) = self.look_at_locks() {
+                    if self.stop.load(Ordering::SeqCst) {
+                        self.interrupt(sref, InterruptReason::DriverStopped)?;
+                        return Ok(Flow::Continue);
+                    }
                     return self.could_not_run(sref, StopCause::Environment, &why);
                 }
                 match this.settle(ran, &|p| self.deps.dies.is_some_and(|d| d(Point::Run(p)))) {

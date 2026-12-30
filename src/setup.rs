@@ -19,10 +19,11 @@ use crate::cpus;
 use crate::definition;
 use crate::envfile::{self, EnvFileError};
 use crate::gate;
+use crate::gitlock;
 use crate::launch::BuildEnv;
 use crate::layout::Layout;
 use crate::profile::{self, Classes, Profile, RuntimeLookup};
-use crate::repo::Repo;
+use crate::repo::{Repo, RepoError};
 use crate::runtime::RuntimeId;
 use crate::session::{self, Ended, SessionOptions};
 
@@ -164,15 +165,20 @@ pub fn run(input: &SetupInput<'_>, stop: &AtomicBool) -> SetupEnd {
     {
         return SetupEnd::Failed(format!("cannot create {}: {e}", parent.display()));
     }
+    // The build ends with this failure, so no resume goes on from it.
+    let git_failed = |e: RepoError| {
+        let kept = gitlock::shared_of(&input.repo.common_dir, &branch);
+        SetupEnd::Failed(gitlock::with_notes(&e.to_string(), &kept, "start the build anew with lanefactory start-build"))
+    };
     if input.again
         && let Err(e) = input.repo.worktree_undo(&branch, &worktree, input.base)
     {
-        return SetupEnd::Failed(e.to_string());
+        return git_failed(e);
     }
     match input.repo.worktree_add(&branch, &worktree, input.base, stop) {
         Ok(Some(())) => {}
         Ok(None) => return SetupEnd::Interrupted,
-        Err(e) => return SetupEnd::Failed(e.to_string()),
+        Err(e) => return git_failed(e),
     }
 
     let env_extra = match source_env_file(input.env_file, &worktree, input.driver_env, input.source_limit, input.profile.max_cpus, stop) {
@@ -188,7 +194,7 @@ pub fn run(input: &SetupInput<'_>, stop: &AtomicBool) -> SetupEnd {
     }
     let git_dirs = match input.repo.git_dirs(&worktree) {
         Ok(dirs) => dirs,
-        Err(e) => return SetupEnd::Failed(e.to_string()),
+        Err(e) => return git_failed(e),
     };
 
     let mut definitions = BTreeMap::new();

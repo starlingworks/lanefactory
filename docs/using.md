@@ -1006,6 +1006,21 @@ the `stream.jsonl` in that folder (with two reviewers, in the folder of each) un
 `<state root>/builds/<id>/` to see why, then continue with the command above; there is
 nothing to answer. The step then has one try and one immediate retry again.
 
+**A git lock file that a killed git command left** in the build worktree's own git folder (`index.lock`,
+`HEAD.lock`) would make every later git write there fail. When a driver takes the build over, before
+each step, before the lane's ending and after a `lane.run`, it removes such a file and says so on stderr:
+`lanefactory: removed the git lock file <path> (no process of the build is left that could hold it)`.
+When it cannot be sure, it waits two seconds and then stops (exit 1, `outcome: none`), and no session
+is used up: `the git lock file <path> is there (process 1234 may hold it); when no git command runs in
+<worktree>, remove it, then run lanefactory resume-build <id>`. End the process it names, often a shell
+or an editor open in the build worktree, or let it finish, and resume from a folder outside the build
+worktree (your own shell there counts too): the file is then removed for you.
+Remove it yourself when the reason is another one, such as `it is a directory`.
+A lock in the shared git folder (`config.lock`, `packed-refs.lock`, the one of the build's branch) may
+belong to a git command of yours and is never removed. When a step ended twice without a result, or git
+failed, while one was there, the message names it in the same way. When the setup failed on it, the
+build has ended: remove the file as the reason of the setup step says, then start the build anew.
+
 Each such try, and each one that was interrupted, uses up a session of the build once its session
 started, but no attempt of the lane. So a build resumed often enough ends `limit: sessions`, and
 the sixth ending without a result or by the time limit at one step ends it `limit: no-result`.
@@ -1243,6 +1258,8 @@ it from the worktree. Keep the state root outside the repository.
   not checked, and a new one may change a flag or the stream.
 - A program that a session starts in the background, in a process group of its own, is not always
   stopped with the session.
+- A git lock file in the build worktree counts as held by any process of yours that works there. A process
+  whose data the system does not show, such as one of another user, is not seen (section 5).
 - `kind = "generic"` finds failures by keywords, so the digest in a repair brief has no totals and can
   miss or misread the output of an unusual test runner. The whole output is in the build folder.
 - A build whose worktree or branch was removed by hand cannot be resumed. A half-finished merge can

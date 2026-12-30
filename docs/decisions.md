@@ -536,3 +536,13 @@ The reasons behind the design, in the order they were taken. Numbers are cited f
 - Tradeoffs: a Claude Code worker's own shell calls, the quick check among them, still have the login. A repository that relied on `ANTHROPIC_API_KEY` in its file has to change its profile.
 - Noted, not changed: the other direction holds as before. A Codex or OpenAI login variable in the environment file reaches Claude Code sessions and all commands.
 - Changes if: the scrub switch is measured to work in a build, or the list differs in a newer Claude Code.
+
+### D99 A git lock file left in the build worktree is removed when nothing can hold it (maintainer, 2026-12-30; details default)
+- In short: `index.lock` and `HEAD.lock` of the build worktree's own git folder no longer stop a build after a killed git command. Every other lock is only named.
+- Position, what: a regular file of the same user, in the git folder of the linked worktree, whose `gitdir` file leads back to that worktree (a command may have put another checkout's `.git` there), with no living process that works there, has the build's goal in its environment or has the file open. Leftover sessions and commands are stopped first. In doubt the file stays, and the build stops with a message that names it and the process.
+- Position, when: as a driver takes over, before every step, before an ending the lane asks for (its way back to the head writes the index), after a `lane.run`. Before every step and not only after an abnormal ending, because a test ended at its time limit closes its step with a normal result.
+- Position, the ref lock of the build's branch: not removed. Only the build writes that branch, but the file lies in the shared folder, where the user's `git gc`, `git pack-refs` or a fetch may lock it too, and nothing marks those processes. Git holds a ref lock for an instant, so one left behind is rare; the stop names it.
+- Reasons: a crash test once ended `ended twice in a row without a result` at a resume. A planted `index.lock` gives the same end at the same steps, before this change, and the message did not name the cause. The lock of that one run was not caught: that cause is likely, not proven.
+- Rejected: removing the ref lock, `packed-refs.lock` or `config.lock` (above); removing by age, since a slow git command in a large repository is no dead one; a message alone, since an unattended build would still stop for a file nobody holds.
+- Tradeoffs: a shell or an editor left open in the build worktree makes a lock count as held, and the build stops where it could go on. A process whose `/proc` entries cannot be read is not seen.
+- Changes if: a lock is removed under a living git command, or ref locks turn out to be left behind in practice.

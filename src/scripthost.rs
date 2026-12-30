@@ -287,6 +287,11 @@ impl Session {
         Ok(Session { _helper: Some(helper), ..Session::spawn(&python, &runner, &script, &options.prints)? })
     }
 
+    /// The process of the interpreter.
+    pub fn pid(&self) -> u32 {
+        self.child.child.id()
+    }
+
     /// Starts `python` with `runner`, whose folder has the helper, on the lane file `script`.
     pub fn spawn(python: &Python, runner: &Path, script: &Path, prints: &Prints) -> Result<Session, String> {
         let prints = match prints {
